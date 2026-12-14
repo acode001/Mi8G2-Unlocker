@@ -8,7 +8,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup tmate session
-        uses: mxschmitt/action-tmate@v3
+      - name: Setup upterm session
+        uses: owenthereal/action-upterm@v1
         with:
-          limit-access-to-actor: true # 仅允许触发本次运行的人连接，保障安全
+          limit-access-to-actor: true
+
