@@ -38,6 +38,8 @@ jobs:
       # 这里假设你有一个名为 test-action.sh 的脚本，或者运行 pytest/npm test
       - name: Run Tests
         run: |
+          pwd
+          ls -la
           echo "🚀 Starting tests..."
           # 方式 A：运行 Shell 脚本
           bash test-action.sh
