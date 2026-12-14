@@ -42,7 +42,7 @@ jobs:
           ls -la
           echo "🚀 Starting tests..."
           # 方式 A：运行 Shell 脚本
-          bash test-action.sh
+          bash check-env.sh
           
           # 方式 B：运行 Python 测试（取消注释使用）
           # pytest tests/ --verbose
