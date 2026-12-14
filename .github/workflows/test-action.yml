@@ -1,0 +1,26 @@
+
+name: Test Action Workflow
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  test-environment:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Make script executable
+        run: chmod +x test-action.sh
+
+      - name: Run test script
+        run: ./test-action.sh
+
+      - name: Verify completion
+        run: echo "Workflow finished at $(date)"
