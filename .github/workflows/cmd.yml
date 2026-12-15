@@ -5,9 +5,9 @@ jobs:
   debug:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false # 某个终端退出时，不影响其他终端继续运行
+      fail-fast: false
       matrix:
-        session: [1] # 想开几个就写几个，例如 [1, 2, 3, 4]
+        session: [1] # 需要开多个独立环境时改为 [1, 2, 3]
 
     steps:
       - name: Checkout code
@@ -18,3 +18,17 @@ jobs:
         with:
           limit-access-to-actor: false
 
+      # 1. 退出终端后，自动修复权限（防止 sudo 生成的文件无权读取）
+      - name: Fix file permissions
+        if: always()
+        run: sudo chmod -R 777 output/ 2>/dev/null || true
+
+      # 2. 将 output 文件夹打包保存，供网页下载
+      - name: Upload captured files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-files-session-${{ matrix.session }}
+          path: output/
+          retention-days: 7
+          if-no-files-found: warn
