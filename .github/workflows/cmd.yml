@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false # 某个终端退出时，不影响其他终端继续运行
       matrix:
-        session: [1, 2, 3] # 想开几个就写几个，例如 [1, 2, 3, 4]
+        session: [1] # 想开几个就写几个，例如 [1, 2, 3, 4]
 
     steps:
       - name: Checkout code
