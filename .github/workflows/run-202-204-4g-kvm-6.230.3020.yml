@@ -1,4 +1,4 @@
-name: Test Action Workflow # 工作流名称，显示在 Actions 标签页
+name: run-202-204-4g-kvm-6.230.3020 # 工作流名称，显示在 Actions 标签页
 
 # 1. 触发条件：当推送到 main/master 分支或创建 PR 时自动运行
 #    同时也支持手动点击 "Run workflow" 触发
